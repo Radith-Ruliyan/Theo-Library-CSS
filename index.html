@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theo Library — The Motion Vocabulary You've Been Missing</title>
+<meta name="description" content="27 hand-crafted CSS animations with live previews, copyable code, an interactive playground, and timeline visualization. From basic to advanced.">
+<meta name="theme-color" content="#0A0A18">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Grain texture overlay -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<!-- ================================================================
+     NAVIGATION
+     ================================================================ -->
+<nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" aria-label="Theo Library">
+      <div class="logo-mark" aria-hidden="true">T.</div>
+      <span class="logo-name">Theo Library <span>/ CSS</span></span>
+    </a>
+
+    <div class="nav-links" role="list">
+      <a href="#explorer" class="nav-link" role="listitem">Explorer</a>
+      <a href="#playground-trigger" class="nav-link" id="navPlaygroundLink" role="listitem">Playground</a>
+      <a href="#collections" class="nav-link" role="listitem">Collections</a>
+      <a href="#bezierSandbox" class="nav-link" role="listitem">Curve Sandbox</a>
+      <a href="#" class="nav-link nav-link-fav" id="navFavsLink" role="listitem">♥ Saved (<span id="navFavCount">0</span>)</a>
+    </div>
+
+    <div class="nav-right">
+      <button class="nav-cmd-btn" id="navCmdBtn" aria-label="Open Command Palette (⌘K)">
+        <kbd>⌘K</kbd> Search
+      </button>
+      <span class="nav-stat" aria-label="27 animations">27 animations</span>
+      <button class="nav-cta" id="navPlaygroundBtn" aria-label="Open interactive playground">
+        Open Playground
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================================================================
+     HERO BACKGROUND
+     ================================================================ -->
+<div class="hero-bg" aria-hidden="true">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+</div>
+
+<!-- ================================================================
+     HERO SECTION
+     ================================================================ -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-content">
+    <div class="hero-eyebrow" aria-label="CSS Animation Dictionary">
+      CSS Animation Dictionary
+    </div>
+
+    <h1 class="hero-title" id="heroTitle">
+      The motion<br>vocabulary<br>you've been <em>missing.</em>
+    </h1>
+
+    <p class="hero-desc">
+      27 hand-crafted CSS animations — each with live preview, detailed explanation,
+      copyable code, and an interactive playground. Built for developers who care about craft.
+    </p>
+
+    <div class="hero-search-wrap">
+      <svg class="hero-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        type="text"
+        class="hero-search"
+        id="heroSearch"
+        placeholder="Search animations..."
+        autocomplete="off"
+        aria-label="Search animations"
+        spellcheck="false"
+      >
+      <span class="hero-kbd" aria-hidden="true">⌘K</span>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn-primary" id="heroBrowseBtn" aria-label="Browse all animations">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+        Browse All
+      </button>
+      <button class="btn-ghost" id="heroPlaygroundBtn" aria-label="Open interactive playground">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        Open Playground
+      </button>
+    </div>
+
+    <div class="hero-stats-row" aria-label="Dictionary statistics">
+      <div class="hero-stat">
+        <span class="hero-stat-num" id="heroStatTotal">27</span>
+        <span class="hero-stat-label">animations</span>
+      </div>
+      <div class="hero-stat-divider" aria-hidden="true"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">3</span>
+        <span class="hero-stat-label">difficulty levels</span>
+      </div>
+      <div class="hero-stat-divider" aria-hidden="true"></div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">0</span>
+        <span class="hero-stat-label">dependencies</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero visual: floating demo cards + center object -->
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-scene">
+      <!-- Center morphing blob -->
+      <div class="hero-center-obj">
+        <div class="hero-blob-ring-2"></div>
+        <div class="hero-blob-ring"></div>
+        <div class="hero-blob anim-blob"></div>
+      </div>
+
+      <!-- Floating card 1: Fade In -->
+      <div class="hero-float-card">
+        <div class="fc-label">Fade In</div>
+        <div class="fc-demo" style="animation: fadeIn 1.4s ease-in-out infinite alternate; opacity: 0.3;"></div>
+      </div>
+
+      <!-- Floating card 2: Bounce -->
+      <div class="hero-float-card">
+        <div class="fc-label">Bounce</div>
+        <div class="fc-demo" style="background: var(--coral); animation: bounce 1s infinite; width:38px; height:38px;"></div>
+      </div>
+
+      <!-- Floating card 3: Glitch -->
+      <div class="hero-float-card">
+        <div class="fc-label">Glitch</div>
+        <p class="glitch anim-glitch" data-text="CSS" style="font-size:1.3rem; margin:0;">CSS</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     STATS TICKER
+     ================================================================ -->
+<div class="ticker" aria-label="Quick facts" role="marquee">
+  <div class="ticker-track" id="tickerTrack">
+    <!-- Items duplicated in JS for seamless loop -->
+    <div class="ticker-item"><span class="ticker-dot"></span><strong>27</strong> CSS Animations</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Copy-Ready Code</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Interactive Playground</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Timeline Visualizer</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Zero Dependencies</div>
+    <div class="ticker-item"><span class="ticker-dot"></span><strong>3</strong> Difficulty Levels</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Reduced Motion Support</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Mobile Responsive</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Monaco Editor</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Handcrafted with CSS</div>
+    <!-- Duplicate for seamless loop -->
+    <div class="ticker-item"><span class="ticker-dot"></span><strong>27</strong> CSS Animations</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Copy-Ready Code</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Interactive Playground</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Timeline Visualizer</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Zero Dependencies</div>
+    <div class="ticker-item"><span class="ticker-dot"></span><strong>3</strong> Difficulty Levels</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Reduced Motion Support</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Mobile Responsive</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Monaco Editor</div>
+    <div class="ticker-item"><span class="ticker-dot"></span>Handcrafted with CSS</div>
+  </div>
+</div>
+
+<!-- ================================================================
+     COLLECTIONS SECTION
+     ================================================================ -->
+<section class="collections" id="collections" aria-labelledby="collectionsTitle">
+  <div class="collections-header">
+    <div class="section-label">Browse by category</div>
+    <h2 class="section-title" id="collectionsTitle">Collections</h2>
+    <p class="section-desc">Filter animations by their purpose and complexity level.</p>
+  </div>
+  <div class="collections-scroll" role="list" aria-label="Animation collections">
+    <button class="collection-card active" data-collection="all" role="listitem" aria-label="All animations">
+      <div class="collection-icon" style="background:rgba(124,108,248,0.15)">✦</div>
+      <div class="collection-name">All</div>
+      <div class="collection-count">27 animations</div>
+    </button>
+    <button class="collection-card" data-collection="dasar" role="listitem" aria-label="Basic animations">
+      <div class="collection-icon" style="background:rgba(44,206,181,0.12)">◎</div>
+      <div class="collection-name">Basic</div>
+      <div class="collection-count">9 animations</div>
+    </button>
+    <button class="collection-card" data-collection="menengah" role="listitem" aria-label="Intermediate animations">
+      <div class="collection-icon" style="background:rgba(245,166,35,0.12)">◈</div>
+      <div class="collection-name">Intermediate</div>
+      <div class="collection-count">9 animations</div>
+    </button>
+    <button class="collection-card" data-collection="lanjutan" role="listitem" aria-label="Advanced animations">
+      <div class="collection-icon" style="background:rgba(255,107,107,0.12)">◆</div>
+      <div class="collection-name">Advanced</div>
+      <div class="collection-count">9 animations</div>
+    </button>
+    <button class="collection-card" data-collection="3d" role="listitem" aria-label="3D animations">
+      <div class="collection-icon" style="background:rgba(124,108,248,0.1)">⬡</div>
+      <div class="collection-name">3D</div>
+      <div class="collection-count">3 animations</div>
+    </button>
+    <button class="collection-card" data-collection="loading" role="listitem" aria-label="Loading animations">
+      <div class="collection-icon" style="background:rgba(44,206,181,0.1)">⟳</div>
+      <div class="collection-name">Loading</div>
+      <div class="collection-count">3 animations</div>
+    </button>
+    <button class="collection-card" data-collection="hover" role="listitem" aria-label="Hover animations">
+      <div class="collection-icon" style="background:rgba(255,107,107,0.1)">⇅</div>
+      <div class="collection-name">Hover</div>
+      <div class="collection-count">4 animations</div>
+    </button>
+    <button class="collection-card" data-collection="text" role="listitem" aria-label="Text animations">
+      <div class="collection-icon" style="background:rgba(245,166,35,0.1)">T</div>
+      <div class="collection-name">Text</div>
+      <div class="collection-count">3 animations</div>
+    </button>
+  </div>
+</section>
+
+<!-- ================================================================
+     FILTER BAR (sticky, appears on scroll)
+     ================================================================ -->
+<div class="filter-bar" id="filterBar" role="search" aria-label="Animation filter">
+  <div class="filter-bar-inner">
+    <div class="filter-search-wrap">
+      <svg class="filter-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        type="text"
+        class="filter-search"
+        id="filterSearch"
+        placeholder='Search "bounce", "3D", "glitch"...'
+        autocomplete="off"
+        aria-label="Search animations"
+        spellcheck="false"
+      >
+    </div>
+    <div class="filter-pills" role="list" aria-label="Filter by difficulty">
+      <button class="pill is-active" data-filter="all" role="listitem">
+        <span class="pill-dot" aria-hidden="true"></span> All
+      </button>
+      <button class="pill" data-filter="dasar" role="listitem">Basic</button>
+      <button class="pill" data-filter="menengah" role="listitem">Intermediate</button>
+      <button class="pill" data-filter="lanjutan" role="listitem">Advanced</button>
+      <button class="pill pill-fav" data-filter="favs" role="listitem">
+        <span class="pill-fav-icon">♥</span> Favorites <span id="favCountBadge" class="pill-badge">0</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     ANIMATION EXPLORER
+     ================================================================ -->
+<main id="explorer" class="explorer" aria-label="Animation Explorer">
+  <div class="explorer-inner">
+
+    <!-- ── VOLUME I: BASIC ─────────────────────────────────────────── -->
+    <div class="volume-label" data-vol="dasar" aria-label="Volume I — Basic">Vol. I — Basic</div>
+
+    <div class="cards-grid" id="cardsGrid">
+
+      <!-- Card 01: Fade In -->
+      <article class="anim-card" data-category="dasar" data-name="fade in memudar masuk opacity">
+        <div class="card-top">
+          <span class="card-number">No. 01</span>
+          <div class="card-badges">
+            <span class="badge badge-basic">Basic</span>
+            <span class="badge badge-js" style="display:none">JS</span>
+          </div>
+        </div>
+        <div class="card-preview" id="demo-1">
+          <div class="demo-box anim-fade-in"></div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Fade In</h3>
+          <p class="card-def">Elemen muncul secara perlahan dari transparan penuh menjadi terlihat sepenuhnya.</p>
+        </div>
+        <div class="timeline-wrap" id="timeline-1" aria-label="Animation timeline">
+          <div class="timeline-label">Timeline</div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="tl-fill-1"></div>
+            <div class="timeline-scrubber" id="tl-scrub-1"></div>
+          </div>
+          <div class="timeline-stops">
+            <span class="timeline-stop" data-pct="0">0%<br><small style="font-size:.5rem;color:var(--text-3)">op:0</small></span>
+            <span class="timeline-stop" data-pct="25">25%</span>
+            <span class="timeline-stop" data-pct="50">50%</span>
+            <span class="timeline-stop" data-pct="75">75%</span>
+            <span class="timeline-stop" data-pct="100">100%<br><small style="font-size:.5rem;color:var(--text-3)">op:1</small></span>
+          </div>
+        </div>
+        <div class="card-code" id="code-panel-1">
+          <div class="code-header">
+            <span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-1" aria-label="Copy CSS code">Copy</button>
+          </div>
+          <pre><code id="code-1">.anim-fade-in {
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-1" aria-label="Replay animation">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-1" aria-label="Toggle code view">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="1" aria-label="Open in playground">▶ Playground</button>
+          <button class="card-fav" data-fav="1" aria-label="Favorite this animation" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 02: Slide In -->
+      <article class="anim-card" data-category="dasar" data-name="slide in geser masuk transform">
+        <div class="card-top">
+          <span class="card-number">No. 02</span>
+          <div class="card-badges"><span class="badge badge-basic">Basic</span></div>
+        </div>
+        <div class="card-preview" id="demo-2">
+          <div class="demo-box anim-slide-in"></div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Slide In</h3>
+          <p class="card-def">Elemen bergeser masuk dari luar bidang pandang menuju posisi akhirnya.</p>
+        </div>
+        <div class="timeline-wrap" id="timeline-2">
+          <div class="timeline-label">Timeline</div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="tl-fill-2"></div>
+            <div class="timeline-scrubber" id="tl-scrub-2"></div>
+          </div>
+          <div class="timeline-stops">
+            <span class="timeline-stop" data-pct="0">0%<br><small style="font-size:.5rem;color:var(--text-3)">x:-140%</small></span>
+            <span class="timeline-stop" data-pct="50">50%</span>
+            <span class="timeline-stop" data-pct="100">100%<br><small style="font-size:.5rem;color:var(--text-3)">x:0</small></span>
+          </div>
+        </div>
+        <div class="card-code" id="code-panel-2">
+          <div class="code-header">
+            <span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-2" aria-label="Copy CSS code">Copy</button>
+          </div>
+          <pre><code id="code-2">.anim-slide-in {
+  animation: slideIn 0.8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-80px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-2">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-2">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="2">▶ Playground</button>
+          <button class="card-fav" data-fav="2" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 03: Zoom In -->
+      <article class="anim-card" data-category="dasar" data-name="zoom in perbesar scale">
+        <div class="card-top">
+          <span class="card-number">No. 03</span>
+          <div class="card-badges"><span class="badge badge-basic">Basic</span></div>
+        </div>
+        <div class="card-preview" id="demo-3">
+          <div class="demo-box anim-zoom-in"></div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Zoom In</h3>
+          <p class="card-def">Elemen membesar dari ukuran nol hingga mencapai ukuran normalnya.</p>
+        </div>
+        <div class="timeline-wrap" id="timeline-3">
+          <div class="timeline-label">Timeline</div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="tl-fill-3"></div>
+            <div class="timeline-scrubber" id="tl-scrub-3"></div>
+          </div>
+          <div class="timeline-stops">
+            <span class="timeline-stop" data-pct="0">0%<br><small style="font-size:.5rem;color:var(--text-3)">s:0</small></span>
+            <span class="timeline-stop" data-pct="50">50%</span>
+            <span class="timeline-stop" data-pct="100">100%<br><small style="font-size:.5rem;color:var(--text-3)">s:1</small></span>
+          </div>
+        </div>
+        <div class="card-code" id="code-panel-3">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-3">Copy</button>
+          </div>
+          <pre><code id="code-3">.anim-zoom-in {
+  animation: zoomIn 0.6s ease-out both;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-3">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-3">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="3">▶ Playground</button>
+          <button class="card-fav" data-fav="3" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 04: Spin -->
+      <article class="anim-card" data-category="dasar" data-tags="loading" data-name="spin putar loader rotate">
+        <div class="card-top">
+          <span class="card-number">No. 04</span>
+          <div class="card-badges"><span class="badge badge-basic">Basic</span></div>
+        </div>
+        <div class="card-preview" id="demo-4">
+          <div class="spinner"></div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Infinite Spin</h3>
+          <p class="card-def">Elemen berputar 360 derajat tanpa henti, umum dipakai untuk indikator memuat.</p>
+        </div>
+        <div class="timeline-wrap" id="timeline-4">
+          <div class="timeline-label">Timeline (infinite)</div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="tl-fill-4"></div>
+            <div class="timeline-scrubber" id="tl-scrub-4"></div>
+          </div>
+          <div class="timeline-stops">
+            <span class="timeline-stop" data-pct="0">0°</span>
+            <span class="timeline-stop" data-pct="50">180°</span>
+            <span class="timeline-stop" data-pct="100">360°</span>
+          </div>
+        </div>
+        <div class="card-code" id="code-panel-4">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-4">Copy</button>
+          </div>
+          <pre><code id="code-4">.spinner {
+  border: 4px solid rgba(255,255,255,0.1);
+  border-top-color: #7C6CF8;
+  border-radius: 50%;
+  width: 44px; height: 44px;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-4">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-4">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="4">▶ Playground</button>
+          <button class="card-fav" data-fav="4" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 05: Bounce -->
+      <article class="anim-card" data-category="dasar" data-name="bounce pantul jump">
+        <div class="card-top">
+          <span class="card-number">No. 05</span>
+          <div class="card-badges"><span class="badge badge-basic">Basic</span></div>
+        </div>
+        <div class="card-preview" id="demo-5">
+          <div class="demo-box bounce" style="background:var(--coral)"></div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Bounce</h3>
+          <p class="card-def">Elemen naik-turun berulang seolah memantul di atas permukaan.</p>
+        </div>
+        <div class="timeline-wrap" id="timeline-5">
+          <div class="timeline-label">Timeline (infinite)</div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="tl-fill-5"></div>
+            <div class="timeline-scrubber" id="tl-scrub-5"></div>
+          </div>
+          <div class="timeline-stops">
+            <span class="timeline-stop" data-pct="0">0%<br><small style="font-size:.5rem;color:var(--text-3)">y:0</small></span>
+            <span class="timeline-stop" data-pct="50">50%<br><small style="font-size:.5rem;color:var(--text-3)">y:-22px</small></span>
+            <span class="timeline-stop" data-pct="100">100%<br><small style="font-size:.5rem;color:var(--text-3)">y:0</small></span>
+          </div>
+        </div>
+        <div class="card-code" id="code-panel-5">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-5">Copy</button>
+          </div>
+          <pre><code id="code-5">.bounce {
+  animation: bounce 1s cubic-bezier(.36,.07,.19,.97) infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-22px); }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-5">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-5">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="5">▶ Playground</button>
+          <button class="card-fav" data-fav="5" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 06: Color Cycle -->
+      <article class="anim-card" data-category="dasar" data-name="color cycle warna berubah background">
+        <div class="card-top">
+          <span class="card-number">No. 06</span>
+          <div class="card-badges"><span class="badge badge-basic">Basic</span></div>
+        </div>
+        <div class="card-preview" id="demo-6">
+          <div class="demo-box color-cycle"></div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Color Cycle</h3>
+          <p class="card-def">Warna latar berpindah secara halus di antara beberapa warna secara berulang.</p>
+        </div>
+        <div class="timeline-wrap" id="timeline-6">
+          <div class="timeline-label">Timeline (infinite)</div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="tl-fill-6"></div>
+            <div class="timeline-scrubber" id="tl-scrub-6"></div>
+          </div>
+          <div class="timeline-stops">
+            <span class="timeline-stop" data-pct="0">0%</span>
+            <span class="timeline-stop" data-pct="33">33%</span>
+            <span class="timeline-stop" data-pct="66">66%</span>
+            <span class="timeline-stop" data-pct="100">100%</span>
+          </div>
+        </div>
+        <div class="card-code" id="code-panel-6">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-6">Copy</button>
+          </div>
+          <pre><code id="code-6">.color-cycle {
+  animation: colorCycle 4s ease infinite;
+}
+
+@keyframes colorCycle {
+  0%   { background: #7C6CF8; }
+  33%  { background: #FF6B6B; }
+  66%  { background: #2CCEB5; }
+  100% { background: #7C6CF8; }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-6">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-6">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="6">▶ Playground</button>
+          <button class="card-fav" data-fav="6" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 07: Pulse -->
+      <article class="anim-card" data-category="dasar" data-name="pulse denyut heartbeat glow">
+        <div class="card-top">
+          <span class="card-number">No. 07</span>
+          <div class="card-badges"><span class="badge badge-basic">Basic</span></div>
+        </div>
+        <div class="card-preview" id="demo-7">
+          <div class="demo-box pulse"></div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Pulse</h3>
+          <p class="card-def">Elemen membesar-mengecil disertai bayangan cahaya, seperti detak jantung.</p>
+        </div>
+        <div class="timeline-wrap" id="timeline-7">
+          <div class="timeline-label">Timeline (infinite)</div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="tl-fill-7"></div>
+            <div class="timeline-scrubber" id="tl-scrub-7"></div>
+          </div>
+          <div class="timeline-stops">
+            <span class="timeline-stop" data-pct="0">0%</span>
+            <span class="timeline-stop" data-pct="50">50%<br><small style="font-size:.5rem;color:var(--text-3)">s:1.1</small></span>
+            <span class="timeline-stop" data-pct="100">100%</span>
+          </div>
+        </div>
+        <div class="card-code" id="code-panel-7">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-7">Copy</button>
+          </div>
+          <pre><code id="code-7">.pulse {
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(124,108,248,.5);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 14px rgba(124,108,248,0);
+  }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-7">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-7">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="7">▶ Playground</button>
+          <button class="card-fav" data-fav="7" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 08: Shake -->
+      <article class="anim-card" data-category="dasar" data-name="shake goyang error vibrate">
+        <div class="card-top">
+          <span class="card-number">No. 08</span>
+          <div class="card-badges"><span class="badge badge-basic">Basic</span></div>
+        </div>
+        <div class="card-preview" id="demo-8">
+          <div class="demo-box shake" style="background:var(--coral)"></div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Shake</h3>
+          <p class="card-def">Elemen bergetar cepat ke kiri-kanan, biasa dipakai untuk menandai kesalahan.</p>
+        </div>
+        <div class="timeline-wrap" id="timeline-8">
+          <div class="timeline-label">Timeline</div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="tl-fill-8"></div>
+            <div class="timeline-scrubber" id="tl-scrub-8"></div>
+          </div>
+          <div class="timeline-stops">
+            <span class="timeline-stop" data-pct="0">0%</span>
+            <span class="timeline-stop" data-pct="20">20%<br><small style="font-size:.5rem;color:var(--text-3)">-8px</small></span>
+            <span class="timeline-stop" data-pct="40">40%<br><small style="font-size:.5rem;color:var(--text-3)">+8px</small></span>
+            <span class="timeline-stop" data-pct="100">100%</span>
+          </div>
+        </div>
+        <div class="card-code" id="code-panel-8">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-8">Copy</button>
+          </div>
+          <pre><code id="code-8">.shake {
+  animation: shake 0.6s ease-in-out infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-5px); }
+  80%      { transform: translateX(5px); }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-8">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-8">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="8">▶ Playground</button>
+          <button class="card-fav" data-fav="8" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 09: Underline -->
+      <article class="anim-card" data-category="dasar" data-tags="hover text" data-name="underline garis bawah link hover pseudo">
+        <div class="card-top">
+          <span class="card-number">No. 09</span>
+          <div class="card-badges"><span class="badge badge-basic">Basic</span></div>
+        </div>
+        <div class="card-preview" id="demo-9" style="background:var(--s1)">
+          <a href="javascript:void(0)" class="link-underline">Hover over me</a>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Underline Reveal</h3>
+          <p class="card-def">Garis bawah tumbuh dari kiri ke kanan saat tautan disentuh kursor.</p>
+        </div>
+        <div class="timeline-wrap" id="timeline-9">
+          <div class="timeline-label">Timeline (hover trigger)</div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="tl-fill-9"></div>
+            <div class="timeline-scrubber" id="tl-scrub-9"></div>
+          </div>
+          <div class="timeline-stops">
+            <span class="timeline-stop" data-pct="0">idle<br><small style="font-size:.5rem;color:var(--text-3)">w:0</small></span>
+            <span class="timeline-stop" data-pct="100">hover<br><small style="font-size:.5rem;color:var(--text-3)">w:100%</small></span>
+          </div>
+        </div>
+        <div class="card-code" id="code-panel-9">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-9">Copy</button>
+          </div>
+          <pre><code id="code-9">.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 0; height: 2px;
+  background: currentColor;
+  transition: width 0.35s ease;
+}
+.link-underline:hover::after {
+  width: 100%;
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-9">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-9">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="9">▶ Playground</button>
+          <button class="card-fav" data-fav="9" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+    </div><!-- /cards-grid basic -->
+
+    <!-- ── VOLUME II: INTERMEDIATE ──────────────────────────────────── -->
+    <div class="volume-label" data-vol="menengah" aria-label="Volume II — Intermediate">Vol. II — Intermediate</div>
+
+    <div class="cards-grid" id="cardsGridMid">
+
+      <!-- Card 10: Flip -->
+      <article class="anim-card" data-category="menengah" data-tags="3d hover" data-name="flip card balik kartu 3d perspective">
+        <div class="card-top">
+          <span class="card-number">No. 10</span>
+          <div class="card-badges"><span class="badge badge-mid">Mid</span></div>
+        </div>
+        <div class="card-preview" id="demo-10" style="background:var(--s1)">
+          <div class="flip-scene">
+            <div class="flip-card">
+              <div class="flip-face flip-front">Front</div>
+              <div class="flip-face flip-back">Back</div>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Card Flip</h3>
+          <p class="card-def">Kartu berputar 180 derajat pada sumbu Y untuk menampilkan sisi baliknya.</p>
+        </div>
+        <div class="timeline-wrap" id="timeline-10">
+          <div class="timeline-label">Timeline (hover trigger)</div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="tl-fill-10"></div>
+            <div class="timeline-scrubber" id="tl-scrub-10"></div>
+          </div>
+          <div class="timeline-stops">
+            <span class="timeline-stop" data-pct="0">idle<br><small style="font-size:.5rem;color:var(--text-3)">0°</small></span>
+            <span class="timeline-stop" data-pct="100">hover<br><small style="font-size:.5rem;color:var(--text-3)">180°</small></span>
+          </div>
+        </div>
+        <div class="card-code" id="code-panel-10">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-10">Copy</button>
+          </div>
+          <pre><code id="code-10">.flip-scene {
+  perspective: 800px;
+  width: 110px;
+  height: 68px;
+}
+.flip-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(.25,.46,.45,.94);
+}
+.flip-scene:hover .flip-card {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  backface-visibility: hidden;
+  color: #fff;
+}
+.flip-front { background: #7C6CF8; }
+.flip-back  { background: #2CCEB5; transform: rotateY(180deg); }</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-10">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-10">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="10">▶ Playground</button>
+          <button class="card-fav" data-fav="10" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 11: Progress Bar -->
+      <article class="anim-card" data-category="menengah" data-tags="loading" data-name="progress bar batang kemajuan fill">
+        <div class="card-top">
+          <span class="card-number">No. 11</span>
+          <div class="card-badges"><span class="badge badge-mid">Mid</span></div>
+        </div>
+        <div class="card-preview" id="demo-11" style="padding: 2rem;">
+          <div style="width:100%">
+            <div class="progress-track"><div class="progress-fill anim-progress"></div></div>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Progress Bar</h3>
+          <p class="card-def">Batang mengisi dari kosong menuju persentase tertentu secara bertahap.</p>
+        </div>
+        <div class="timeline-wrap" id="timeline-11">
+          <div class="timeline-label">Timeline</div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="tl-fill-11"></div>
+            <div class="timeline-scrubber" id="tl-scrub-11"></div>
+          </div>
+          <div class="timeline-stops">
+            <span class="timeline-stop" data-pct="0">0%</span>
+            <span class="timeline-stop" data-pct="78">78%</span>
+          </div>
+        </div>
+        <div class="card-code" id="code-panel-11">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-11">Copy</button>
+          </div>
+          <pre><code id="code-11">.progress-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7C6CF8, #2CCEB5);
+  border-radius: 999px;
+  animation: progressFill 1.8s ease-out forwards;
+}
+
+@keyframes progressFill {
+  to { width: 78%; }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-11">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-11">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="11">▶ Playground</button>
+          <button class="card-fav" data-fav="11" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 12: Skeleton Shimmer -->
+      <article class="anim-card" data-category="menengah" data-tags="loading" data-name="skeleton shimmer loading placeholder">
+        <div class="card-top">
+          <span class="card-number">No. 12</span>
+          <div class="card-badges"><span class="badge badge-mid">Mid</span></div>
+        </div>
+        <div class="card-preview" id="demo-12" style="flex-direction:column; gap:.5rem; padding:1.5rem; align-items:stretch">
+          <div class="skeleton-line anim-shimmer"></div>
+          <div class="skeleton-line anim-shimmer" style="width:65%"></div>
+          <div class="skeleton-line anim-shimmer" style="width:80%"></div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Skeleton Shimmer</h3>
+          <p class="card-def">Kotak abu-abu dengan kilauan cahaya bergerak, menandakan konten sedang dimuat.</p>
+        </div>
+        <div class="timeline-wrap" id="timeline-12">
+          <div class="timeline-label">Timeline (infinite)</div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="tl-fill-12"></div>
+            <div class="timeline-scrubber" id="tl-scrub-12"></div>
+          </div>
+          <div class="timeline-stops">
+            <span class="timeline-stop" data-pct="0">0%<br><small style="font-size:.5rem;color:var(--text-3)">pos:100%</small></span>
+            <span class="timeline-stop" data-pct="100">100%<br><small style="font-size:.5rem;color:var(--text-3)">pos:0%</small></span>
+          </div>
+        </div>
+        <div class="card-code" id="code-panel-12">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-12">Copy</button>
+          </div>
+          <pre><code id="code-12">.skeleton-line {
+  width: 100%;
+  height: 12px;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+}
+
+.anim-shimmer {
+  background: linear-gradient(90deg,
+    #1E1E38 25%, #26264A 37%, #1E1E38 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to   { background-position: 0 0; }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-12">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-12">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="12">▶ Playground</button>
+          <button class="card-fav" data-fav="12" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 13: Ripple -->
+      <article class="anim-card" data-category="menengah" data-tags="hover" data-name="ripple riak klik efek air button">
+        <div class="card-top">
+          <span class="card-number">No. 13</span>
+          <div class="card-badges"><span class="badge badge-mid">Mid</span><span class="badge badge-js">JS</span></div>
+        </div>
+        <div class="card-preview" id="demo-13">
+          <button class="ripple-btn" id="rippleBtn" aria-label="Click for ripple effect">Click me</button>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Ripple Effect</h3>
+          <p class="card-def">Lingkaran kecil muncul dari titik klik lalu membesar dan memudar, seperti riak air.</p>
+        </div>
+        <div class="card-code" id="code-panel-13">
+          <div class="code-header"><span class="code-lang">CSS + JS</span>
+            <button class="code-copy-btn" data-copy="code-13">Copy</button>
+          </div>
+          <pre><code id="code-13">/* CSS */
+.ripple-btn {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.65rem 1.3rem;
+  background: #7C6CF8;
+  color: #fff;
+}
+.ripple-span {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  transform: scale(0);
+  animation: rippleAnim 0.6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes rippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* JS */
+const btn = document.querySelector('.ripple-btn');
+if (btn) {
+  btn.addEventListener('click', e => {
+    const rect = btn.getBoundingClientRect();
+    const span = document.createElement('span');
+    const size = Math.max(rect.width, rect.height);
+    span.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${e.clientX - rect.left - size / 2}px;
+      top:${e.clientY - rect.top - size / 2}px`;
+    span.className = 'ripple-span';
+    btn.appendChild(span);
+    span.addEventListener('animationend', () => span.remove(), { once: true });
+  });
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-toggle-code="code-panel-13">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="13">▶ Playground</button>
+          <button class="card-fav" data-fav="13" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 14: Typewriter -->
+      <article class="anim-card" data-category="menengah" data-tags="text" data-name="typewriter mesin tik teks text js">
+        <div class="card-top">
+          <span class="card-number">No. 14</span>
+          <div class="card-badges"><span class="badge badge-mid">Mid</span><span class="badge badge-js">JS</span></div>
+        </div>
+        <div class="card-preview" id="demo-14" data-special="typewriter" style="background:var(--s1)">
+          <p class="typewriter-text" data-text="hello, css world!"><span class="tw-text"></span><span class="tw-cursor">|</span></p>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Typewriter</h3>
+          <p class="card-def">Teks muncul huruf demi huruf, disertai kursor yang berkedip di ujungnya.</p>
+        </div>
+        <div class="card-code" id="code-panel-14">
+          <div class="code-header"><span class="code-lang">CSS + JS</span>
+            <button class="code-copy-btn" data-copy="code-14">Copy</button>
+          </div>
+          <pre><code id="code-14">/* CSS */
+.typewriter-text {
+  font-family: monospace;
+  font-size: 1rem;
+}
+.tw-cursor {
+  animation: blink 0.8s step-end infinite;
+  color: #7C6CF8;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* JS */
+const target = document.querySelector('.tw-text');
+const host = document.querySelector('.typewriter-text');
+const text = host?.dataset.text || 'hello, css world!';
+
+if (target) {
+  target.textContent = '';
+  let i = 0;
+  const interval = setInterval(() => {
+    target.textContent += text[i] || '';
+    i += 1;
+    if (i >= text.length) clearInterval(interval);
+  }, 80);
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-14">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-14">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="14">▶ Playground</button>
+          <button class="card-fav" data-fav="14" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 15: Float -->
+      <article class="anim-card" data-category="menengah" data-name="float melayang idle bob ambient">
+        <div class="card-top">
+          <span class="card-number">No. 15</span>
+          <div class="card-badges"><span class="badge badge-mid">Mid</span></div>
+        </div>
+        <div class="card-preview" id="demo-15">
+          <div class="demo-box anim-float" style="background:var(--teal)"></div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Float</h3>
+          <p class="card-def">Elemen naik-turun perlahan dan terus-menerus, memberi kesan mengambang.</p>
+        </div>
+        <div class="timeline-wrap" id="timeline-15">
+          <div class="timeline-label">Timeline (infinite)</div>
+          <div class="timeline-track">
+            <div class="timeline-fill" id="tl-fill-15"></div>
+            <div class="timeline-scrubber" id="tl-scrub-15"></div>
+          </div>
+          <div class="timeline-stops">
+            <span class="timeline-stop" data-pct="0">0%<br><small style="font-size:.5rem;color:var(--text-3)">y:0</small></span>
+            <span class="timeline-stop" data-pct="50">50%<br><small style="font-size:.5rem;color:var(--text-3)">y:-16px</small></span>
+            <span class="timeline-stop" data-pct="100">100%</span>
+          </div>
+        </div>
+        <div class="card-code" id="code-panel-15">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-15">Copy</button>
+          </div>
+          <pre><code id="code-15">.anim-float {
+  animation: float 3.2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-16px); }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-15">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-15">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="15">▶ Playground</button>
+          <button class="card-fav" data-fav="15" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 16: Running Border -->
+      <article class="anim-card" data-category="menengah" data-name="border berjalan gradient rotate conic property">
+        <div class="card-top">
+          <span class="card-number">No. 16</span>
+          <div class="card-badges"><span class="badge badge-mid">Mid</span></div>
+        </div>
+        <div class="card-preview" id="demo-16" style="background:var(--s1)">
+          <div class="running-border">
+            <div class="running-border-inner">Hover me</div>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Running Border</h3>
+          <p class="card-def">Gradasi warna berputar mengelilingi tepi elemen membentuk bingkai hidup.</p>
+        </div>
+        <div class="card-code" id="code-panel-16">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-16">Copy</button>
+          </div>
+          <pre><code id="code-16">@property --angle {
+  syntax: '&lt;angle&gt;';
+  initial-value: 0deg;
+  inherits: false;
+}
+.running-border {
+  padding: 3px;
+  border-radius: 12px;
+  background: conic-gradient(
+    from var(--angle),
+    #7C6CF8, #FF6B6B, #2CCEB5, #7C6CF8
+  );
+  animation: rotateBorder 3s linear infinite;
+}
+.running-border-inner {
+  padding: 0.9rem 1.4rem;
+  border-radius: 10px;
+  background: #161628;
+}
+@keyframes rotateBorder {
+  to { --angle: 360deg; }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-16">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-16">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="16">▶ Playground</button>
+          <button class="card-fav" data-fav="16" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 17: Elastic Button -->
+      <article class="anim-card" data-category="menengah" data-tags="hover" data-name="elastic button tombol kenyal spring bounce">
+        <div class="card-top">
+          <span class="card-number">No. 17</span>
+          <div class="card-badges"><span class="badge badge-mid">Mid</span></div>
+        </div>
+        <div class="card-preview" id="demo-17" style="background:var(--s1)">
+          <button class="elastic-btn" aria-label="Elastic button demo">Hover / Press</button>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Elastic Button</h3>
+          <p class="card-def">Tombol memantul melebihi ukuran normal sebelum kembali stabil, terasa kenyal.</p>
+        </div>
+        <div class="card-code" id="code-panel-17">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-17">Copy</button>
+          </div>
+          <pre><code id="code-17">.elastic-btn:hover {
+  animation: elastic 0.6s cubic-bezier(.68,-0.55,.27,1.55);
+}
+
+@keyframes elastic {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.22); }
+  60%  { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-17">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-17">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="17">▶ Playground</button>
+          <button class="card-fav" data-fav="17" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 18: Badge Ping -->
+      <article class="anim-card" data-category="menengah" data-name="badge ping notifikasi notification ring">
+        <div class="card-top">
+          <span class="card-number">No. 18</span>
+          <div class="card-badges"><span class="badge badge-mid">Mid</span></div>
+        </div>
+        <div class="card-preview" id="demo-18" style="background:var(--s1)">
+          <div class="badge-wrap">
+            <span class="badge-ping"></span>
+            <span class="badge-dot"></span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Badge Ping</h3>
+          <p class="card-def">Cincin tipis membesar dan memudar berulang di sekitar titik notifikasi.</p>
+        </div>
+        <div class="card-code" id="code-panel-18">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-18">Copy</button>
+          </div>
+          <pre><code id="code-18">.badge-wrap {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+.badge-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #FF6B6B;
+  opacity: 0.75;
+  animation: ping 1.6s cubic-bezier(0,0,.2,1) infinite;
+}
+.badge-dot {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #FF6B6B;
+}
+
+@keyframes ping {
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-18">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-18">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="18">▶ Playground</button>
+          <button class="card-fav" data-fav="18" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+    </div><!-- /cards-grid mid -->
+
+    <!-- ── VOLUME III: ADVANCED ─────────────────────────────────────── -->
+    <div class="volume-label" data-vol="lanjutan" aria-label="Volume III — Advanced">Vol. III — Advanced</div>
+
+    <div class="cards-grid" id="cardsGridAdv">
+
+      <!-- Card 19: Blob Morph -->
+      <article class="anim-card" data-category="lanjutan" data-name="blob morph organic shape border-radius">
+        <div class="card-top">
+          <span class="card-number">No. 19</span>
+          <div class="card-badges"><span class="badge badge-advanced">Advanced</span></div>
+        </div>
+        <div class="card-preview" id="demo-19">
+          <div class="blob anim-blob"></div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Blob Morph</h3>
+          <p class="card-def">Bentuk organik yang tepinya terus berubah, seolah cairan yang bernapas.</p>
+        </div>
+        <div class="card-code" id="code-panel-19">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-19">Copy</button>
+          </div>
+          <pre><code id="code-19">.blob {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #7C6CF8, #2CCEB5);
+}
+.anim-blob {
+  animation: blobMorph 6s ease-in-out infinite;
+}
+
+@keyframes blobMorph {
+  0%,100% { border-radius: 42% 58% 65% 35% / 45% 45% 55% 55%; }
+  33%     { border-radius: 65% 35% 40% 60% / 55% 65% 35% 45%; }
+  66%     { border-radius: 30% 70% 55% 45% / 60% 30% 70% 40%; }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-19">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-19">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="19">▶ Playground</button>
+          <button class="card-fav" data-fav="19" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 20: 3D Cube -->
+      <article class="anim-card" data-category="lanjutan" data-tags="3d" data-name="3d cube kubus rotate perspective transform">
+        <div class="card-top">
+          <span class="card-number">No. 20</span>
+          <div class="card-badges"><span class="badge badge-advanced">Advanced</span></div>
+        </div>
+        <div class="card-preview" id="demo-20">
+          <div class="cube-scene">
+            <div class="cube anim-cube">
+              <div class="cube-face f-front"></div>
+              <div class="cube-face f-back"></div>
+              <div class="cube-face f-right"></div>
+              <div class="cube-face f-left"></div>
+              <div class="cube-face f-top"></div>
+              <div class="cube-face f-bottom"></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">3D Cube</h3>
+          <p class="card-def">Enam sisi bidang disusun membentuk kubus yang berputar dalam ruang tiga dimensi.</p>
+        </div>
+        <div class="card-code" id="code-panel-20">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-20">Copy</button>
+          </div>
+          <pre><code id="code-20">.cube-scene {
+  perspective: 500px;
+  width: 60px;
+  height: 60px;
+}
+.cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.anim-cube {
+  animation: spinCube 8s linear infinite;
+}
+.cube-face {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.f-front  { background: rgba(124,108,248,.7); transform: translateZ(30px); }
+.f-back   { background: rgba(255,107,107,.7); transform: rotateY(180deg) translateZ(30px); }
+.f-right  { background: rgba(44,206,181,.7);  transform: rotateY(90deg) translateZ(30px); }
+.f-left   { background: rgba(44,206,181,.6);  transform: rotateY(-90deg) translateZ(30px); }
+.f-top    { background: rgba(255,107,107,.6); transform: rotateX(90deg) translateZ(30px); }
+.f-bottom { background: rgba(124,108,248,.6); transform: rotateX(-90deg) translateZ(30px); }
+
+@keyframes spinCube {
+  from { transform: rotateX(0) rotateY(0); }
+  to   { transform: rotateX(360deg) rotateY(360deg); }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-20">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-20">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="20">▶ Playground</button>
+          <button class="card-fav" data-fav="20" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 21: Glitch -->
+      <article class="anim-card" data-category="lanjutan" data-tags="text" data-name="glitch teks error digital clip-path pseudo">
+        <div class="card-top">
+          <span class="card-number">No. 21</span>
+          <div class="card-badges"><span class="badge badge-advanced">Advanced</span></div>
+        </div>
+        <div class="card-preview" id="demo-21">
+          <p class="glitch anim-glitch" data-text="GLITCH">GLITCH</p>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Glitch Text</h3>
+          <p class="card-def">Lapisan warna teks bergeser cepat dan tersentak-sentak, meniru gangguan sinyal digital.</p>
+        </div>
+        <div class="card-code" id="code-panel-21">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-21">Copy</button>
+          </div>
+          <pre><code id="code-21">.glitch { position: relative; }
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute; left: 0; top: 0;
+}
+.glitch::before {
+  color: #FF6B6B;
+  animation: glitchTop 2.5s infinite;
+}
+.glitch::after {
+  color: #2CCEB5;
+  animation: glitchBot 2.5s infinite;
+}
+@keyframes glitchTop {
+  0%,100% { clip-path: inset(0 0 92% 0); transform: translate(0); }
+  15%     { clip-path: inset(0 0 60% 0); transform: translate(-3px,-2px); }
+  35%     { clip-path: inset(45% 0 40% 0); transform: translate(3px,2px); }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-21">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-21">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="21">▶ Playground</button>
+          <button class="card-fav" data-fav="21" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 22: Liquid Button -->
+      <article class="anim-card" data-category="lanjutan" data-tags="hover" data-name="liquid button tombol cair gradient flow">
+        <div class="card-top">
+          <span class="card-number">No. 22</span>
+          <div class="card-badges"><span class="badge badge-advanced">Advanced</span></div>
+        </div>
+        <div class="card-preview" id="demo-22" style="background:var(--s1)">
+          <button class="liquid-btn" aria-label="Liquid button demo">Hover me</button>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Liquid Button</h3>
+          <p class="card-def">Gradasi warna mengalir di dalam tombol dan sudutnya bergoyang lembut seperti cairan.</p>
+        </div>
+        <div class="card-code" id="code-panel-22">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-22">Copy</button>
+          </div>
+          <pre><code id="code-22">.liquid-btn {
+  background: linear-gradient(120deg, #7C6CF8, #FF6B6B, #2CCEB5);
+  background-size: 200% 200%;
+}
+.liquid-btn:hover {
+  animation: liquidFlow 3s ease infinite;
+  border-radius: 40% 60% 60% 40% / 50% 40% 60% 50%;
+  transition: border-radius 0.5s;
+}
+@keyframes liquidFlow {
+  50% { background-position: 100% 50%; }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-22">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-22">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="22">▶ Playground</button>
+          <button class="card-fav" data-fav="22" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 23: SVG Draw -->
+      <article class="anim-card" data-category="lanjutan" data-name="svg draw gambar garis path stroke-dashoffset">
+        <div class="card-top">
+          <span class="card-number">No. 23</span>
+          <div class="card-badges"><span class="badge badge-advanced">Advanced</span></div>
+        </div>
+        <div class="card-preview" id="demo-23">
+          <svg class="svg-draw" viewBox="0 0 100 100" width="90" height="90" aria-label="SVG drawing animation">
+            <path class="anim-draw" d="M10,50 L35,80 L90,15" fill="none" stroke="#7C6CF8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">SVG Draw</h3>
+          <p class="card-def">Garis path SVG seolah digambar ulang secara langsung dari titik awal hingga akhir.</p>
+        </div>
+        <div class="card-code" id="code-panel-23">
+          <div class="code-header"><span class="code-lang">CSS + SVG</span>
+            <button class="code-copy-btn" data-copy="code-23">Copy</button>
+          </div>
+          <pre><code id="code-23">.anim-draw {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  animation: drawPath 2s ease forwards infinite;
+}
+
+@keyframes drawPath {
+  to { stroke-dashoffset: 0; }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-23">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-23">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="23">▶ Playground</button>
+          <button class="card-fav" data-fav="23" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 24: Neon Glow -->
+      <article class="anim-card" data-category="lanjutan" data-tags="text" data-name="neon glow cahaya text-shadow pulse">
+        <div class="card-top">
+          <span class="card-number">No. 24</span>
+          <div class="card-badges"><span class="badge badge-advanced">Advanced</span></div>
+        </div>
+        <div class="card-preview" id="demo-24" style="background:#020208">
+          <p class="neon-text anim-neon">NEON</p>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Neon Glow</h3>
+          <p class="card-def">Teks berpendar dengan intensitas cahaya yang naik-turun seperti lampu neon.</p>
+        </div>
+        <div class="card-code" id="code-panel-24">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-24">Copy</button>
+          </div>
+          <pre><code id="code-24">.neon-text {
+  color: #fff;
+  animation: neonPulse 2s ease-in-out infinite;
+}
+@keyframes neonPulse {
+  0%, 100% {
+    text-shadow:
+      0 0 6px #2CCEB5,
+      0 0 20px #2CCEB5,
+      0 0 40px #2CCEB5;
+  }
+  50% {
+    text-shadow:
+      0 0 2px #2CCEB5,
+      0 0 8px #2CCEB5;
+  }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-24">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-24">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="24">▶ Playground</button>
+          <button class="card-fav" data-fav="24" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 25: Tilt 3D -->
+      <article class="anim-card" data-category="lanjutan" data-tags="3d hover" data-name="tilt miring 3d mouse follow perspective">
+        <div class="card-top">
+          <span class="card-number">No. 25</span>
+          <div class="card-badges"><span class="badge badge-advanced">Advanced</span><span class="badge badge-js">JS</span></div>
+        </div>
+        <div class="card-preview" id="demo-25" style="background:var(--s1)">
+          <div class="tilt-card" id="tiltCard" role="presentation">Move cursor here</div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">3D Tilt</h3>
+          <p class="card-def">Kartu memiringkan diri mengikuti posisi kursor, memberi kesan kedalaman ruang.</p>
+        </div>
+        <div class="card-code" id="code-panel-25">
+          <div class="code-header"><span class="code-lang">CSS + JS</span>
+            <button class="code-copy-btn" data-copy="code-25">Copy</button>
+          </div>
+          <pre><code id="code-25">/* CSS */
+.tilt-card {
+  width: 120px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1E1E38, #26264A);
+  transition: transform 0.1s ease;
+  transform-style: preserve-3d;
+}
+
+/* JS */
+const card = document.querySelector('.tilt-card');
+if (card) {
+  card.addEventListener('mousemove', e => {
+    const { left, top, width, height } = card.getBoundingClientRect();
+    const x = e.clientX - left;
+    const y = e.clientY - top;
+    const rx = ((y / height) - 0.5) * -20;
+    const ry = ((x / width) - 0.5) * 20;
+    card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'rotateX(0) rotateY(0)';
+  });
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-toggle-code="code-panel-25">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="25">▶ Playground</button>
+          <button class="card-fav" data-fav="25" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 26: Matrix Rain -->
+      <article class="anim-card" data-category="lanjutan" data-name="matrix rain hujan digital canvas js katakana">
+        <div class="card-top">
+          <span class="card-number">No. 26</span>
+          <div class="card-badges"><span class="badge badge-advanced">Advanced</span><span class="badge badge-js">JS</span></div>
+        </div>
+        <div class="card-preview" id="demo-26" style="background:#000; padding:0; overflow:hidden">
+          <canvas id="matrixCanvas" width="320" height="140" aria-label="Matrix rain animation"></canvas>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Matrix Rain</h3>
+          <p class="card-def">Kolom-kolom karakter acak jatuh terus-menerus di latar gelap, gaya digital rain.</p>
+        </div>
+        <div class="card-code" id="code-panel-26">
+          <div class="code-header"><span class="code-lang">JS + Canvas</span>
+            <button class="code-copy-btn" data-copy="code-26">Copy</button>
+          </div>
+          <pre><code id="code-26">/* JS */
+const canvas = document.querySelector('#matrixCanvas');
+
+if (canvas) {
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+  const fontSize = 14;
+  const chars = 'アイウエオカキ01ABCDEFabcdef';
+  const drops = new Array(Math.floor(w / fontSize)).fill(1);
+
+  function draw() {
+    ctx.fillStyle = 'rgba(0,0,0,0.08)';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#2CCEB5';
+    ctx.font = `${fontSize}px monospace`;
+
+    drops.forEach((y, i) => {
+      const ch = chars[Math.random() * chars.length | 0];
+      ctx.fillText(ch, i * fontSize, y * fontSize);
+      drops[i] = y * fontSize > h && Math.random() > 0.975 ? 0 : y + 1;
+    });
+  }
+
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, w, h);
+  setInterval(draw, 60);
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-toggle-code="code-panel-26">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="26">▶ Playground</button>
+          <button class="card-fav" data-fav="26" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+      <!-- Card 27: Particles -->
+      <article class="anim-card" data-category="lanjutan" data-name="partikel melayang particles float ambient dust">
+        <div class="card-top">
+          <span class="card-number">No. 27</span>
+          <div class="card-badges"><span class="badge badge-advanced">Advanced</span></div>
+        </div>
+        <div class="card-preview" id="demo-27" style="background:#020208; padding:0; overflow:hidden">
+          <div class="particles">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="card-info">
+          <h3 class="card-title">Floating Particles</h3>
+          <p class="card-def">Titik-titik kecil naik perlahan sambil memudar, seperti debu cahaya yang mengambang.</p>
+        </div>
+        <div class="card-code" id="code-panel-27">
+          <div class="code-header"><span class="code-lang">CSS</span>
+            <button class="code-copy-btn" data-copy="code-27">Copy</button>
+          </div>
+          <pre><code id="code-27">.particles {
+  position: relative;
+  width: 280px;
+  height: 140px;
+  overflow: hidden;
+}
+.particles span {
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #7C6CF8;
+  animation: floatUp 4s linear infinite;
+}
+.particles span:nth-child(1) { left: 8%; }
+.particles span:nth-child(2) { left: 20%; animation-delay: .5s; }
+.particles span:nth-child(3) { left: 34%; animation-delay: 1s; }
+.particles span:nth-child(4) { left: 48%; animation-delay: 1.5s; }
+.particles span:nth-child(5) { left: 61%; animation-delay: 2s; }
+.particles span:nth-child(6) { left: 72%; animation-delay: 2.5s; }
+.particles span:nth-child(7) { left: 84%; animation-delay: 3s; }
+.particles span:nth-child(8) { left: 94%; animation-delay: 3.5s; }
+
+@keyframes floatUp {
+  0%   { transform: translateY(0); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translateY(-120px); opacity: 0; }
+}</code></pre>
+        </div>
+        <div class="card-actions">
+          <button class="card-btn" data-replay="demo-27">↺ Replay</button>
+          <button class="card-btn" data-toggle-code="code-panel-27">⟨⟩ Code</button>
+          <button class="card-btn btn-play" data-playground="27">▶ Playground</button>
+          <button class="card-fav" data-fav="27" aria-pressed="false">♡</button>
+        </div>
+      </article>
+
+    </div><!-- /cards-grid advanced -->
+
+    <!-- Empty State -->
+    <p class="empty-state" id="emptyState" hidden aria-live="polite">
+      <span class="empty-state-icon" aria-hidden="true">⊘</span>
+      <br>No animations matched your search.
+    </p>
+
+  </div><!-- /explorer-inner -->
+</main>
+
+<!-- ================================================================
+     INTERACTIVE PLAYGROUND OVERLAY
+     ================================================================ -->
+<div class="playground-overlay" id="playgroundOverlay" role="dialog" aria-modal="true" aria-label="Interactive Playground" aria-hidden="true">
+  <header class="pg-header">
+    <div class="pg-title">Interactive Playground</div>
+    <span class="pg-animation-name" id="pgAnimName">—</span>
+    <div style="margin-left:auto; display:flex; align-items:center; gap:.6rem;">
+      <span style="font-family:var(--font-mono);font-size:0.6rem;color:var(--text-3)">Ctrl+S to run</span>
+      <button class="pg-close" id="pgClose" aria-label="Close playground">✕</button>
+    </div>
+  </header>
+
+  <div class="pg-body">
+    <!-- Left: Preview -->
+    <div class="pg-preview-pane">
+      <div class="pg-preview-header">
+        <span class="pg-pane-label">Preview</span>
+        <span style="font-family:var(--font-mono);font-size:0.6rem;color:var(--text-3);margin-left:auto;">Live · iframe</span>
+      </div>
+      <div class="pg-preview-area">
+        <iframe id="playgroundIframe" title="Animation Preview" sandbox="allow-scripts"></iframe>
+      </div>
+      <div class="pg-controls-bar">
+        <button class="pg-btn pg-btn-run" id="pgRun" aria-label="Run code">▶ Run</button>
+        <button class="pg-btn pg-btn-reset" id="pgReset" aria-label="Reset code">↺ Reset</button>
+        <button class="pg-btn pg-btn-copy" id="pgCopy" aria-label="Copy all code">⧉ Copy</button>
+        <span style="font-size:0.65rem;color:var(--text-3);margin-left:auto;font-family:var(--font-mono)">Ctrl+Enter</span>
+      </div>
+      <!-- Animation control sliders -->
+      <div class="pg-sliders">
+        <div class="pg-slider-group">
+          <label class="pg-slider-label" for="pgDuration">Duration <span id="pgDurationVal">1.0s</span></label>
+          <input type="range" class="pg-range" id="pgDuration" min="0.1" max="5" step="0.1" value="1">
+        </div>
+        <div class="pg-slider-group">
+          <label class="pg-slider-label" for="pgDelay">Delay <span id="pgDelayVal">0s</span></label>
+          <input type="range" class="pg-range" id="pgDelay" min="0" max="3" step="0.1" value="0">
+        </div>
+        <div class="pg-slider-group">
+          <label class="pg-slider-label" for="pgScale">Scale <span id="pgScaleVal">1.0</span></label>
+          <input type="range" class="pg-range" id="pgScale" min="0.5" max="2" step="0.1" value="1">
+        </div>
+        <div class="pg-slider-group">
+          <label class="pg-slider-label" for="pgOpacity">Opacity <span id="pgOpacityVal">1.0</span></label>
+          <input type="range" class="pg-range" id="pgOpacity" min="0" max="1" step="0.05" value="1">
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Code Editor -->
+    <div class="pg-editor-pane">
+      <div class="pg-tabs" role="tablist" aria-label="Code editor tabs">
+        <button class="pg-tab active" data-tab="html" role="tab" aria-selected="true" id="tab-html">HTML</button>
+        <button class="pg-tab" data-tab="css" role="tab" aria-selected="false" id="tab-css">CSS</button>
+        <button class="pg-tab" data-tab="js" role="tab" aria-selected="false" id="tab-js">JS</button>
+      </div>
+      <div class="pg-editor-wrap">
+        <div class="pg-editor-panel active" id="editor-html" role="tabpanel" aria-labelledby="tab-html">
+          <div class="monaco-editor-container" id="monacoHtml"></div>
+        </div>
+        <div class="pg-editor-panel" id="editor-css" role="tabpanel" aria-labelledby="tab-css">
+          <div class="monaco-editor-container" id="monacoCss"></div>
+        </div>
+        <div class="pg-editor-panel" id="editor-js" role="tabpanel" aria-labelledby="tab-js">
+          <div class="monaco-editor-container" id="monacoJs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     BEZIER CURVE SANDBOX
+     ================================================================ -->
+<section class="bezier-section" id="bezierSandbox" aria-labelledby="bezierTitle">
+  <div class="bezier-header">
+    <div class="section-label">Interactive Motion Tool</div>
+    <h2 class="section-title" id="bezierTitle">Cubic-Bezier Sandbox</h2>
+    <p class="section-desc">Drag control handles on the visual graph to construct custom CSS timing curves in real time.</p>
+  </div>
+  
+  <div class="bezier-container">
+    <div class="bezier-graph-card">
+      <canvas id="bezierCanvas" width="300" height="300" aria-label="Cubic bezier graph editor"></canvas>
+      <div class="bezier-presets">
+        <button class="bz-preset-btn active" data-bz="0.25,0.1,0.25,1">ease</button>
+        <button class="bz-preset-btn" data-bz="0.42,0,1,1">ease-in</button>
+        <button class="bz-preset-btn" data-bz="0,0,0.58,1">ease-out</button>
+        <button class="bz-preset-btn" data-bz="0.42,0,0.58,1">ease-in-out</button>
+        <button class="bz-preset-btn" data-bz="0.34,1.56,0.64,1">spring</button>
+        <button class="bz-preset-btn" data-bz="0.68,-0.55,0.27,1.55">bounce</button>
+      </div>
+    </div>
+    
+    <div class="bezier-preview-card">
+      <div class="bezier-demo-box-area">
+        <div class="bezier-demo-item">
+          <span class="bz-demo-label">Custom Curve</span>
+          <div class="bz-box" id="bzCustomBox"></div>
+        </div>
+        <div class="bezier-demo-item">
+          <span class="bz-demo-label">Linear Ref</span>
+          <div class="bz-box bz-linear" id="bzLinearBox"></div>
+        </div>
+      </div>
+
+      <button class="bz-play-btn" id="bzPlayBtn">▶ Play Motion Curve</button>
+
+      <div class="bezier-code-output">
+        <div class="code-header">
+          <span class="code-lang">CSS timing-function</span>
+          <button class="code-copy-btn" id="bzCopyBtn" aria-label="Copy cubic-bezier code">Copy</button>
+        </div>
+        <pre><code id="bzCodeText">transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1.0);</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+     ================================================================ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-glow" aria-hidden="true"></div>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="logo-mark" aria-hidden="true">T.</div>
+        <span class="logo-name">Theo Library <span>/ CSS</span></span>
+      </div>
+      <p class="footer-tagline">
+        The motion vocabulary you've been missing. 27 hand-crafted CSS animations — live, interactive, and copy-ready.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <div class="footer-col-title">Browse</div>
+        <a href="#explorer" class="footer-link">All Animations</a>
+        <a href="#collections" class="footer-link">Collections</a>
+        <a href="#bezierSandbox" class="footer-link">Curve Sandbox</a>
+        <a href="#" class="footer-link" id="footerPlayground">Playground</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Difficulty</div>
+        <a href="#" class="footer-link" data-filter-link="dasar">Basic (Vol. I)</a>
+        <a href="#" class="footer-link" data-filter-link="menengah">Intermediate (Vol. II)</a>
+        <a href="#" class="footer-link" data-filter-link="lanjutan">Advanced (Vol. III)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">CSS Animation Dictionary · Explore, learn, and copy freely.</p>
+    <p class="footer-copy" style="font-family:var(--font-mono);font-size:0.68rem;">Built with pure CSS &amp; JS · Zero dependencies</p>
+  </div>
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Motion Details Drawer -->
+<div class="drawer-overlay" id="drawerOverlay" aria-hidden="true">
+  <div class="drawer" id="detailsDrawer" role="dialog" aria-modal="true" aria-label="Animation Details">
+    <button class="drawer-close" id="drawerClose" aria-label="Close drawer">✕</button>
+    <div class="drawer-header">
+      <span class="drawer-number" id="drawerNumber">No. 01</span>
+      <h2 class="drawer-title" id="drawerTitle">Fade In</h2>
+      <div class="drawer-badges" id="drawerBadges">
+        <span class="badge badge-basic">Basic</span>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h4 class="drawer-sub">Description</h4>
+        <p class="drawer-desc" id="drawerDesc">—</p>
+      </div>
+      <div class="drawer-section">
+        <h4 class="drawer-sub">GPU &amp; Render Performance</h4>
+        <div class="perf-card" id="drawerPerf">
+          <span class="perf-gpu-badge" id="drawerGpuBadge">⚡ 60 FPS (Hardware Accelerated)</span>
+          <p class="perf-text" id="drawerPerfText">Uses GPU-driven keyframes (<code id="drawerProps">opacity</code>). Zero layout shifts or repaints.</p>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <h4 class="drawer-sub">Recommended Use Cases</h4>
+        <ul class="drawer-list" id="drawerUseCases">
+          <li>Modals &amp; Dialogs</li>
+          <li>Page Transitions</li>
+        </ul>
+      </div>
+      <div class="drawer-section">
+        <h4 class="drawer-sub">Tailwind CSS Class</h4>
+        <div class="code-header"><span class="code-lang">Tailwind</span><button class="code-copy-btn" id="drawerCopyTailwind">Copy</button></div>
+        <pre><code id="drawerTailwindCode">animate-fade-in</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Command Palette Modal (⌘K) -->
+<div class="cmd-overlay" id="cmdOverlay" aria-hidden="true">
+  <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-input-wrap">
+      <svg class="cmd-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" class="cmd-input" id="cmdInput" placeholder="Type to search animations or commands..." autocomplete="off" spellcheck="false">
+      <span class="cmd-kbd-esc">ESC</span>
+    </div>
+    <div class="cmd-results" id="cmdResults" role="listbox">
+      <!-- Populated dynamically via JS -->
+    </div>
+    <div class="cmd-footer">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> Navigate</span>
+      <span><kbd>↵</kbd> Select</span>
+      <span><kbd>ESC</kbd> Close</span>
+    </div>
+  </div>
+</div>
+
+<!-- Monaco CDN (loaded lazily when playground opens) -->
+<script>
+  window.MONACO_REQUIRE_URL = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs';
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
